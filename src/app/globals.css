@@ -2,26 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-np-bg text-np-text font-body antialiased selection:bg-np-secondary selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline text-gray-900;
+  }
+  p {
+    @apply text-gray-800;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* TipTap editor styles */
+.tiptap-editor {
+  @apply prose prose-lg max-w-none;
 }
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.tiptap-editor:focus {
+  @apply outline-none;
+}
+.tiptap-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-gray-400 float-left h-0 pointer-events-none;
 }

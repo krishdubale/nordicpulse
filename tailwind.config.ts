@@ -9,11 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        'np-bg': '#f8f8f8',
+        'np-card': '#ffffff',
+        'np-primary': '#1a1a2e',
+        'np-secondary': '#c0392b',
+        'np-accent': '#2c3e50',
+        'np-text': '#1a1a1a',
+        'np-muted': '#6b7280',
+      },
+      fontFamily: {
+        headline: ['var(--font-merriweather)'],
+        body: ['var(--font-inter)'],
       },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };
 export default config;
